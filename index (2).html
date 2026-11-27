@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f5f5f7">
+<title>Тёма Рекед — продюсирование, дизайн и медийность</title>
+<style>
+:root{--bg:#f5f5f7;--paper:#fff;--ink:#1d1d1f;--muted:#6e6e73;--line:#dedee3;--blue:#2878d0;--blue-soft:#eaf3fc;--max:1120px}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:84px}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;letter-spacing:-.015em}a{color:inherit;text-decoration:none}button{font:inherit}
+.progress{height:2px;position:fixed;inset:0 0 auto;z-index:50;background:transparent}.progress span{display:block;height:100%;width:0;background:var(--blue)}
+header{height:68px;position:sticky;top:0;z-index:40;background:rgba(245,245,247,.86);backdrop-filter:blur(18px);border-bottom:1px solid rgba(29,29,31,.08)}
+.nav{height:100%;max-width:var(--max);margin:auto;padding:0 28px;display:flex;align-items:center;justify-content:space-between}.brand{font-weight:750;font-size:20px;letter-spacing:-.07em}.brand span{color:var(--blue)}.links{display:flex;gap:28px;align-items:center;color:#45454a;font-size:13px}.links a{transition:color .2s}.links a:hover,.links a.active{color:var(--blue)}.nav-cta{padding:10px 16px;border-radius:99px;background:var(--ink);color:white;font-size:12px}.menu{display:none;border:0;background:none;font-size:24px;color:var(--ink)}
+.wrap{max-width:var(--max);margin:auto;padding:0 28px}.hero{padding:105px 0 82px;display:grid;grid-template-columns:1.15fr .85fr;gap:65px;align-items:center}.eyebrow{font-size:11px;letter-spacing:.17em;text-transform:uppercase;color:var(--blue);font-weight:700}.hero h1{font-size:clamp(46px,6.6vw,78px);line-height:.99;letter-spacing:-.075em;margin:22px 0 24px;font-weight:680}.hero h1 span{color:#8a8a91}.lead{max-width:570px;color:var(--muted);font-size:18px;line-height:1.6}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 19px;border-radius:99px;border:1px solid #c9c9cf;font-size:13px;font-weight:600;transition:.2s}.btn.dark{background:var(--ink);color:#fff;border-color:var(--ink)}.btn:hover{transform:translateY(-2px);box-shadow:0 8px 22px #00000012}.hero-art{min-height:400px;border-radius:30px;position:relative;overflow:hidden;background:linear-gradient(145deg,#e7e8eb,#fafafa 55%,#dce8f4);display:flex;align-items:center;justify-content:center}.orb{width:245px;height:245px;border-radius:50%;background:linear-gradient(145deg,#fff,#c9d8e9);box-shadow:inset -20px -20px 50px #8da2bd40,0 35px 70px #5e789b30;position:relative}.orb:after{content:"";position:absolute;inset:25px 45px 90px 35px;border-radius:50%;background:linear-gradient(130deg,#ffffffbd,transparent);filter:blur(7px)}.art-caption{position:absolute;bottom:22px;left:24px;color:#5c626b;font-size:11px;letter-spacing:.12em}.art-index{position:absolute;top:22px;right:24px;font-size:12px;color:#7c8795}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:26px 0}.stat{padding:0 24px;border-right:1px solid var(--line)}.stat:first-child{padding-left:0}.stat:last-child{border:0}.stat strong{display:block;font-size:27px;letter-spacing:-.06em}.stat span{display:block;color:var(--muted);font-size:12px;margin-top:5px}
+section{padding:90px 0}.section-head{display:flex;justify-content:space-between;gap:35px;align-items:end;margin-bottom:34px}.section-head h2{font-size:clamp(34px,4.4vw,52px);letter-spacing:-.065em;line-height:1.03;margin:12px 0 0}.section-head p{max-width:410px;color:var(--muted);font-size:14px;line-height:1.65;margin:0}
+.directions{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.direction{background:var(--paper);border:1px solid #e7e7eb;border-radius:22px;padding:26px;min-height:220px;display:flex;flex-direction:column;transition:.25s}.direction:hover{transform:translateY(-4px);box-shadow:0 16px 40px #0000000b;border-color:#cbdcf0}.direction .number{font-size:12px;color:var(--blue)}.direction h3{font-size:22px;letter-spacing:-.05em;margin:32px 0 10px}.direction p{color:var(--muted);font-size:13px;line-height:1.6;margin:0}.direction .arrow{margin-top:auto;padding-top:20px;color:var(--blue);font-size:12px}
+.work{background:#fff;border-top:1px solid #ededf0;border-bottom:1px solid #ededf0}.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}.filter{border:1px solid #d8d8dd;background:#fff;color:#55555b;padding:9px 15px;border-radius:99px;font-size:12px;cursor:pointer}.filter.active,.filter:hover{background:var(--ink);border-color:var(--ink);color:#fff}.projects{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}.project{border:1px solid #e7e7eb;border-radius:22px;overflow:hidden;background:#fff;cursor:pointer;transition:.25s}.project:hover{transform:translateY(-4px);box-shadow:0 18px 45px #0000000c}.project[hidden]{display:none}.visual{height:245px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}.visual.one{background:linear-gradient(135deg,#dce6f1,#f4f5f7)}.visual.two{background:linear-gradient(135deg,#e8e6e2,#f7f6f3)}.visual.three{background:linear-gradient(135deg,#dce5e0,#f4f6f4)}.visual.four{background:linear-gradient(135deg,#e2e1eb,#f7f6fa)}.mock{width:72%;height:65%;border-radius:13px;background:#fff;box-shadow:0 20px 45px #293b5020;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:9px;position:relative}.mock b{font-size:clamp(24px,4vw,44px);letter-spacing:-.08em}.mock small{font-size:9px;letter-spacing:.2em;color:#777}.mock i{width:36%;height:5px;border-radius:9px;background:#b6c6d8}.visual.two .mock{background:#24272b;color:#fff}.visual.two .mock i{background:#a5c4e6}.visual.three .mock{background:#fdfdfb}.visual.four .mock{background:#252632;color:white}.project-info{padding:22px 24px 24px}.project-meta{font-size:10px;text-transform:uppercase;letter-spacing:.14em;color:var(--blue)}.project-info h3{font-size:21px;letter-spacing:-.05em;margin:9px 0}.project-info p{font-size:13px;color:var(--muted);margin:0;line-height:1.55}.project-more{font-size:12px;color:var(--blue);margin-top:17px;display:inline-block}
+.about-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:70px;align-items:start}.about-card{background:var(--blue-soft);border-radius:26px;padding:30px;min-height:260px;display:flex;flex-direction:column;justify-content:space-between}.about-card strong{font-size:42px;letter-spacing:-.07em}.about-card span{color:#64778b;font-size:12px}.about-copy h3{font-size:28px;letter-spacing:-.055em;margin:0 0 18px}.about-copy p{color:var(--muted);font-size:15px;line-height:1.8;margin:0 0 14px}.proof{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:24px}.proof div{padding:17px;background:#fff;border:1px solid #e8e8ec;border-radius:15px}.proof b{display:block;font-size:19px}.proof span{font-size:11px;color:var(--muted)}
+.testimonials{background:#fff}.quote-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.quote{border:1px solid #e8e8ec;border-radius:20px;padding:24px}.quote p{font-size:14px;line-height:1.65;color:#55555b}.quote a{font-size:12px;color:var(--blue)}
+.contact{padding:90px 0 55px}.contact-panel{border-radius:28px;background:#eaf2fa;padding:48px;display:grid;grid-template-columns:1fr 1fr;gap:40px}.contact-panel h2{font-size:clamp(36px,5vw,58px);line-height:1;letter-spacing:-.07em;margin:14px 0}.contact-panel p{color:#5f6d7c;font-size:14px;line-height:1.7;max-width:400px}.contact-links{display:flex;flex-direction:column;gap:10px;justify-content:center}.contact-link{background:#fff;border:1px solid #dce6ef;border-radius:14px;padding:17px 19px;display:flex;justify-content:space-between;align-items:center;font-size:13px;transition:.2s}.contact-link:hover{transform:translateX(4px);border-color:#9cbada}.contact-link span{color:var(--blue)}
+footer{padding:28px 0 36px;color:#8a8a91;font-size:11px}.foot{display:flex;justify-content:space-between;gap:20px;border-top:1px solid var(--line);padding-top:22px}
+.modal{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;padding:20px}.modal.open{display:flex}.backdrop{position:absolute;inset:0;background:#10151dcc;backdrop-filter:blur(9px)}.modal-box{position:relative;background:#fff;border-radius:24px;padding:34px;max-width:480px;width:100%;box-shadow:0 30px 90px #0003}.close{position:absolute;right:16px;top:13px;border:0;border-radius:50%;background:#f0f0f2;width:34px;height:34px;font-size:22px;cursor:pointer}.modal-box h3{font-size:28px;letter-spacing:-.06em;margin:22px 0 10px}.modal-box p{font-size:14px;color:var(--muted);line-height:1.7}
+@media(max-width:800px){.hero{grid-template-columns:1fr;gap:35px;padding-top:72px}.hero-art{min-height:310px}.directions{grid-template-columns:1fr 1fr}.about-grid{grid-template-columns:1fr;gap:30px}.quote-grid{grid-template-columns:1fr 1fr}.contact-panel{grid-template-columns:1fr;padding:35px}.section-head{align-items:start;flex-direction:column;gap:15px}}
+@media(max-width:600px){.nav{padding:0 18px}.menu{display:block}.links{display:none;position:absolute;top:68px;left:0;right:0;background:#f5f5f7f5;padding:18px 22px 22px;border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;gap:18px}.links.open{display:flex}.links .nav-cta{text-align:center}.wrap{padding:0 19px}.hero{padding:58px 0 52px}.hero h1{font-size:48px}.lead{font-size:16px}.hero-art{min-height:260px}.orb{width:175px;height:175px}.stats{padding:20px 0}.stat{padding:0 10px}.stat strong{font-size:21px}.stat span{font-size:10px}.stat:first-child{padding-left:0}section{padding:65px 0}.section-head h2{font-size:38px}.directions{grid-template-columns:1fr}.direction{min-height:185px;padding:22px}.direction h3{margin-top:22px}.projects{grid-template-columns:1fr}.visual{height:210px}.quote-grid{grid-template-columns:1fr}.contact-panel{padding:28px 22px}.foot{flex-direction:column}.about-card{min-height:210px}}
+</style>
+</head>
+<body>
+<div class="progress"><span></span></div>
+<header><nav class="nav">
+<a class="brand" href="#top">REKED<span>.</span></a>
+<button class="menu" aria-label="Открыть меню" aria-expanded="false">☰</button>
+<div class="links">
+<a href="#directions">Направления</a><a href="#work">Работы</a><a href="#about">Обо мне</a><a href="#reviews">Отзывы</a><a href="#contact" class="nav-cta">Связаться ↗</a>
+</div>
+</nav></header>
+<main id="top">
+<div class="wrap">
+<section class="hero">
+<div>
+<div class="eyebrow">ТЁМА РЕКЕД · КРЕАТИВ И МЕДИЙНОСТЬ</div>
+<h1>Помогаю идеям<br>становиться <span>проектами.</span></h1>
+<p class="lead">Продюсирование YouTube-каналов, дизайн и развитие личной медийности. Соединяю визуал, контент и стратегию, чтобы креатив работал на рост.</p>
+<div class="actions"><a class="btn dark" href="#contact">Обсудить проект ↗</a><a class="btn" href="#work">Посмотреть работы</a></div>
+</div>
+<div class="hero-art"><span class="art-index">INDEPENDENT CREATIVE / 01</span><div class="orb"></div><span class="art-caption">IDEAS INTO MOTION</span></div>
+</section>
+<div class="stats">
+<div class="stat"><strong>1000+</strong><span>созданных обложек</span></div>
+<div class="stat"><strong>10+</strong><span>упакованных каналов</span></div>
+<div class="stat"><strong>2 млн ₽</strong><span>инвестировано в обучение и рост</span></div>
+</div>
+<section id="directions">
+<div class="section-head"><div><div class="eyebrow">ЧЕМ МОГУ БЫТЬ ПОЛЕЗЕН</div><h2>Из чего складывается<br>работа</h2></div><p>Три направления, которые могут работать отдельно или усиливать друг друга — от визуальной упаковки до системного развития проекта.</p></div>
+<div class="directions">
+<article class="direction"><span class="number">01 / DESIGN</span><h3>Дизайн и упаковка</h3><p>Обложки, визуальный язык и оформление YouTube-канала. Делаю так, чтобы стиль помогал контенту быть узнаваемым.</p><a class="arrow" href="#work">Смотреть направление ↗</a></article>
+<article class="direction"><span class="number">02 / PRODUCING</span><h3>Продюсирование</h3><p>Смысл, структура контента и работа над развитием YouTube-проекта — от идеи до системного выпуска.</p><a class="arrow" href="#work">Смотреть направление ↗</a></article>
+<article class="direction"><span class="number">03 / GROWTH</span><h3>Рост и медийность</h3><p>Помогаю специалистам и авторам развивать личный бренд, находить возможности и расти через креатив.</p><a class="arrow" href="#about">Подробнее обо мне ↗</a></article>
+</div>
+</section>
+</div>
+<section class="work" id="work"><div class="wrap">
+<div class="section-head"><div><div class="eyebrow">SELECTED WORK</div><h2>Избранные направления</h2></div><p>Несколько форматов работы студии. Нажми на карточку, чтобы узнать больше о подходе.</p></div>
+<div class="filters"><button class="filter active" data-filter="all">Все направления</button><button class="filter" data-filter="design">Дизайн</button><button class="filter" data-filter="producing">Продюсирование</button><button class="filter" data-filter="growth">Развитие</button></div>
+<div class="projects">
+<article class="project" data-kind="design" data-title="Визуальная упаковка канала" data-description="Обложки, визуальный язык, оформление и единая подача. Работа начинается с понимания аудитории и характера автора, а не с выбора красивого шаблона."><div class="visual one"><div class="mock"><small>CHANNEL IDENTITY</small><b>YOUR<br>CHANNEL</b><i></i></div></div><div class="project-info"><span class="project-meta">01 / ДИЗАЙН</span><h3>Визуальная упаковка канала</h3><p>Обложки · стиль · оформление</p><span class="project-more">Подробнее ↗</span></div></article>
+<article class="project" data-kind="producing" data-title="Продюсирование контента" data-description="Смысл, структура и работа над развитием YouTube-проекта. Фокус — на понятной концепции, регулярности и контенте, который интересен своей аудитории."><div class="visual two"><div class="mock"><small>CONTENT STRATEGY</small><b>MAKE<br>IT MATTER</b><i></i></div></div><div class="project-info"><span class="project-meta">02 / ПРОДЮСИРОВАНИЕ</span><h3>Продюсирование контента</h3><p>Концепция · сценарная логика · система</p><span class="project-more">Подробнее ↗</span></div></article>
+<article class="project" data-kind="growth" data-title="Система развития" data-description="Стратегический подход, тестирование гипотез и последовательное улучшение. Работа над ростом — это не один удачный приём, а система решений и действий."><div class="visual three"><div class="mock"><small>GROWTH SYSTEM</small><b>BUILD<br>YOUR NEXT</b><i></i></div></div><div class="project-info"><span class="project-meta">03 / РАЗВИТИЕ</span><h3>Система развития</h3><p>Стратегия · тестирование · улучшение</p><span class="project-more">Подробнее ↗</span></div></article>
+<article class="project" data-kind="design" data-title="Креативная концепция" data-description="Визуальная идея как точка входа в историю бренда. Подбираю выразительный язык, который поддерживает содержание и помогает выделиться без визуального шума."><div class="visual four"><div class="mock"><small>CREATIVE DIRECTION</small><b>LESS<br>NOISE.</b><i></i></div></div><div class="project-info"><span class="project-meta">04 / КРЕАТИВ</span><h3>Креативная концепция</h3><p>Идея · визуальный язык · подача</p><span class="project-more">Подробнее ↗</span></div></article>
+</div>
+<p style="font-size:11px;color:#8a8a91;margin:20px 0 0">Визуалы на этой странице — демонстрационные концепты, а не реальные клиентские кейсы.</p>
+</div></section>
+<div class="wrap">
+<section id="about">
+<div class="section-head"><div><div class="eyebrow">A LITTLE ABOUT ME</div><h2>Не только про работу</h2></div><p>Здесь — человек за проектами: путь, решения, ошибки и интерес к тому, как идеи превращаются в реальные изменения.</p></div>
+<div class="about-grid">
+<div class="about-card"><strong>Тёма<br>Рекед.</strong><span>КРЕАТИВ · КОНТЕНТ · РАЗВИТИЕ</span></div>
+<div class="about-copy"><h3>Строю своё и делюсь процессом.</h3><p>Я Тёма, псевдоним Рекед. Занимаюсь продюсированием YouTube-каналов, дизайном и помогаю людям расти в доходе через креатив и медийность.</p><p>Переехал в Москву в 18 лет, живу на деньги с дизайна и контента. Путешествую, строю студию по визуалу и параллельно развиваю собственную медийность. Люблю создавать контент и всё, что с этим связано.</p><p>В блоге рассказываю не только о результатах, но и о пути: деньгах, ошибках, решениях и том, что происходит за кадром.</p>
+<div class="proof"><div><b>Тысячи</b><span>созданных обложек</span></div><div><b>Десятки</b><span>упакованных каналов</span></div><div><b>Запуски</b><span>собственных продуктов</span></div><div><b>Ученики</b><span>и работа с их ростом</span></div></div>
+</div></div>
+</section>
+</div>
+<section class="testimonials" id="reviews"><div class="wrap">
+<div class="section-head"><div><div class="eyebrow">RESULTS & FEEDBACK</div><h2>Результаты людей</h2></div><p>По словам автора, после совместной работы ребята выходили на первые доходы, повышали чек и находили стабильных заказчиков.</p></div>
+<div class="quote-grid">
+<div class="quote"><div class="eyebrow">01 / ДОХОД</div><p>Первые 50–150 тысяч рублей для ребят после работы и развития навыков.</p><a href="https://t.me/rekedotziv/42" target="_blank" rel="noopener">Посмотреть отзыв ↗</a></div>
+<div class="quote"><div class="eyebrow">02 / ЧЕК</div><p>Повышение стоимости услуг в 2–3 раза и переход к более крупным задачам.</p><a href="https://t.me/rekedprod/822" target="_blank" rel="noopener">Посмотреть историю ↗</a></div>
+<div class="quote"><div class="eyebrow">03 / ПРОЕКТЫ</div><p>Стабильные заказчики, новые возможности и реализация собственных целей.</p><a href="https://t.me/rekedprod/1776" target="_blank" rel="noopener">Посмотреть историю ↗</a></div>
+</div>
+<div style="margin-top:22px"><a class="btn" href="https://t.me/rekedotziv" target="_blank" rel="noopener">Все кейсы и отзывы ↗</a></div>
+</div></section>
+<div class="wrap">
+<section class="contact" id="contact"><div class="contact-panel">
+<div><div class="eyebrow">LET'S TALK</div><h2>Есть идея?<br>Давай обсудим.</h2><p>Расскажи, над чем работаешь и какой результат хочешь получить. Свяжись со мной удобным способом — обсудим задачу и возможный формат сотрудничества.</p><a class="btn dark" href="https://t.me/r3ked" target="_blank" rel="noopener">Написать в Telegram ↗</a></div>
+<div class="contact-links"><a class="contact-link" href="https://t.me/r3ked" target="_blank" rel="noopener">Личная связь <span>@r3ked ↗</span></a><a class="contact-link" href="https://t.me/rekedworks" target="_blank" rel="noopener">Работы агентства <span>Открыть ↗</span></a><a class="contact-link" href="https://t.me/rekedotziv" target="_blank" rel="noopener">Кейсы и отзывы <span>Открыть ↗</span></a><a class="contact-link" href="https://t.me/+16S97znNijQ4ZGQy" target="_blank" rel="noopener">Закулисье работы <span>Войти ↗</span></a></div>
+</div></section>
+<footer><div class="foot"><span>© REKED · 2026</span><span>Одна страница. Всё важное — по делу.</span></div></footer>
+</div>
+</main>
+<div class="modal" aria-hidden="true" role="dialog" aria-modal="true"><div class="backdrop" data-close></div><div class="modal-box"><button class="close" aria-label="Закрыть" data-close>×</button><div class="eyebrow">REKED / НАПРАВЛЕНИЕ</div><h3></h3><p></p><a class="btn dark" href="https://t.me/r3ked" target="_blank" rel="noopener">Обсудить похожую задачу ↗</a></div></div>
+<script>
+const menu=document.querySelector('.menu'),links=document.querySelector('.links');
+menu.addEventListener('click',()=>{let opened=links.classList.toggle('open');menu.setAttribute('aria-expanded',opened);menu.textContent=opened?'×':'☰'});
+links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{links.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.textContent='☰'}));
+const bar=document.querySelector('.progress span');addEventListener('scroll',()=>{let max=document.documentElement.scrollHeight-innerHeight;bar.style.width=(max?scrollY/max*100:0)+'%'},{passive:true});
+const sections=[...document.querySelectorAll('main section[id]')];const navLinks=[...document.querySelectorAll('.links a[href^="#"]')];
+const spy=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)navLinks.forEach(a=>a.classList.toggle('active',a.hash==='#'+e.target.id))}),{rootMargin:'-35% 0px -55% 0px'});sections.forEach(s=>spy.observe(s));
+document.querySelectorAll('.filter').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('.filter').forEach(b=>b.classList.remove('active'));btn.classList.add('active');document.querySelectorAll('.project').forEach(p=>p.hidden=btn.dataset.filter!=='all'&&p.dataset.kind!==btn.dataset.filter)}));
+const modal=document.querySelector('.modal'),close=()=>{modal.classList.remove('open');modal.setAttribute('aria-hidden','true');document.body.style.overflow=''};
+document.querySelectorAll('.project').forEach(card=>{card.addEventListener('click',()=>{modal.querySelector('h3').textContent=card.dataset.title;modal.querySelector('p').textContent=card.dataset.description;modal.classList.add('open');modal.setAttribute('aria-hidden','false');document.body.style.overflow='hidden'});});
+modal.querySelectorAll('[data-close]').forEach(x=>x.addEventListener('click',close));addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+</script>
+</body></html>
